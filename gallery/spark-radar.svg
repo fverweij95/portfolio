@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title"><title id="title">Illustrated signal radar</title>
+<defs><radialGradient id="bg"><stop stop-color="#234c36"/><stop offset="1" stop-color="#0d1712"/></radialGradient><linearGradient id="beam" x2="1" y2="0"><stop stop-color="#9ffd7f" stop-opacity="0"/><stop offset="1" stop-color="#d8ffa8" stop-opacity=".24"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#698a71" stroke-opacity=".15"/></pattern></defs>
+<path fill="url(#bg)" d="M0 0h960v540H0z"/><path fill="url(#grid)" d="M0 0h960v540H0z"/>
+<g fill="none" stroke="#6b9b74" stroke-width="2" opacity=".56"><circle cx="480" cy="266" r="205"/><circle cx="480" cy="266" r="150"/><circle cx="480" cy="266" r="96"/><circle cx="480" cy="266" r="45"/><path d="M245 266h470M480 31v470M332 118l296 296m0-296L332 414"/></g>
+<path d="M480 266 565 79a205 205 0 0 1 98 99z" fill="url(#beam)"/><path d="m480 266 183-88" stroke="#c6ff8c" stroke-width="3"/>
+<g fill="#c6ff8c"><circle cx="480" cy="266" r="8"/><circle cx="579" cy="218" r="9"/><circle cx="618" cy="143" r="7"/><circle cx="400" cy="329" r="7"/></g><g stroke="#c6ff8c" fill="none" opacity=".55"><circle cx="579" cy="218" r="19"/><circle cx="618" cy="143" r="16"/><circle cx="400" cy="329" r="16"/></g>
+<g fill="#99caa5" font-family="monospace" font-size="17" letter-spacing="3"><text x="42" y="52">SPARK / RADAR</text><text x="730" y="483">SAMPLE SIGNAL</text></g>
+<g stroke="#86d584" stroke-width="2" fill="none"><path d="M42 70v40m0-40h40m836 400v-40m0 40h-40M130 430h65l48-48m490-243h44l33-35h106" opacity=".55"/></g></svg>
