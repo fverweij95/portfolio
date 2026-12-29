@@ -29,3 +29,19 @@
  .spotlight-dots .spotlight-dot{width:20px;height:42px}
 }
 @media(max-width:360px){.spotlight-controls{left:13px;right:13px;gap:3px}.spotlight-dots .spotlight-dot{width:16px}.spotlight-count{font-size:.87rem}}
+/* Native 3840 × 2160 vector compositions retain sharpness when enlarged. */
+.spotlight-slide{--shot-duration:11s;--shot-drift:1.75%;--light:rgba(132,208,255,.24)}
+.spotlight-slide:nth-child(2){--shot-duration:13s;--shot-drift:-1.55%;--light:rgba(246,158,228,.22)}
+.spotlight-slide:nth-child(3){--shot-duration:10s;--light:rgba(150,185,255,.23)}
+.spotlight-slide:nth-child(4){--shot-duration:12s;--shot-drift:-1.6%;--light:rgba(127,249,193,.22)}
+.spotlight-slide:nth-child(5){--shot-duration:14s;--light:rgba(253,176,139,.23)}
+.spotlight-slide img{animation:cinematic-drift var(--shot-duration) ease-in-out infinite alternate;animation-play-state:paused}
+.spotlight-slide::before{content:'';position:absolute;inset:0;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 70% 37%,var(--light),transparent 40%);mix-blend-mode:screen;opacity:.45;animation:cinematic-light 7s ease-in-out infinite alternate;animation-play-state:paused}
+.spotlight[data-showcase-motion=playing] .spotlight-slide:not([hidden]) img,.spotlight[data-showcase-motion=playing] .spotlight-slide:not([hidden])::before{animation-play-state:running}
+@keyframes cinematic-drift{from{transform:translateX(calc(-1 * var(--shot-drift))) scale(1.065)}to{transform:translateX(var(--shot-drift)) scale(1.14)}}
+@keyframes cinematic-light{from{opacity:.30;transform:translateX(-1%)}to{opacity:.91;transform:translateX(4%)}}
+.spotlight-copy .showcase-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spotlight-copy .art-link{border-color:#6f7a8e;background:#111b2cba;color:#ebf1fa;font-weight:650}
+.spotlight-copy .art-link:hover{border-color:var(--accent);color:var(--accent)}
+@media(max-width:370px){.spotlight-copy .showcase-actions .button{padding:.62rem .74rem;font-size:.88rem}}
+@media(prefers-reduced-motion:reduce){.spotlight-slide img,.spotlight-slide::before{animation:none}}

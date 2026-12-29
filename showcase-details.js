@@ -17,7 +17,8 @@ if(spotlight){
  }
  function mode(){
   play.textContent=autoplay?'Pause':'Play';
-  play.setAttribute('aria-label',autoplay?'Pause carousel':'Play carousel');
+  spotlight.dataset.showcaseMotion=autoplay?'playing':'paused';
+  play.setAttribute('aria-label',autoplay?'Pause carousel and artwork':'Play carousel and artwork');
   schedule();
  }
  spotlight.querySelector('#spot-prev').onclick=()=>show(i-1,true);
