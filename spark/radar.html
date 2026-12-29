@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="description" content="An interactive demonstration of opportunity triage with fictional examples."><title>Ideas Radar | Fabiano Verweij</title><link rel="icon" href="../mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../public.css"><link rel="stylesheet" href="./radar.css"><script defer src="./radar.js"></script></head>
+<body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap"><a class="brand" href="../index.html"><img src="../mark.svg" alt="" width="32" height="32">Fabiano</a><div><a href="../index.html#projects">Projects</a><a href="./index.html">SPARK</a></div></nav></header>
+<main id="main" class="wrap project radar">
+<a class="crumb" href="../index.html#projects">&#8592; Selected work</a>
+<div class="radar-hero"><div><p class="eyebrow">SPARK / Workflow demo</p><h1>Ideas Radar<span>.</span></h1><p class="lead">See which paid, AI-assisted assignments are worth a closer look, and what evidence is still missing.</p><span class="radar-badge">Fictional data · browser-only</span></div><img src="../gallery/spark-radar.svg" alt="" width="960" height="540"></div>
+<section class="radar-console" aria-labelledby="workspace">
+<div class="radar-top"><div><p class="eyebrow">Opportunity triage</p><h2 id="workspace">Review workspace</h2></div><button id="run-demo" type="button" class="radar-run">Run sample scan</button></div>
+<p class="radar-status" id="scan-status" role="status">Sample set loaded. The demo scan adds one fictional batch.</p>
+<div class="radar-stats"><div><strong id="ready-count">2</strong><span>Ready for review</span></div><div><strong id="research-count">2</strong><span>Needs evidence</span></div><div><strong id="parked-count">1</strong><span>Parked</span></div></div>
+<div class="radar-controls"><div id="radar-filters" role="group" aria-label="Filter opportunities"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Ready" aria-pressed="false">Ready</button><button type="button" data-filter="Research" aria-pressed="false">Research</button><button type="button" data-filter="Parked" aria-pressed="false">Parked</button></div><label>Sort <select id="radar-sort"><option value="recent">Newest</option><option value="profit">Cash left</option><option value="margin">Margin</option></select></label></div>
+<p class="radar-policy">Demo checks: 10% cash margin, up to 30 minutes of owner time, and evidence of payment and AI delivery. Unpaid owner time is tracked separately.</p>
+<div id="radar-results" class="radar-results"></div><noscript><p>JavaScript is required for the local interactive simulation.</p></noscript>
+</section>
+<p class="radar-footnote">All listings and amounts are invented. The demo does not perform external searches, submit proposals, or spend money.</p>
+</main><footer class="wrap"><span>Fabiano Verweij · Selected work</span><a href="../index.html">Portfolio home</a></footer></body></html>
