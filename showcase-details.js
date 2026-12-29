@@ -3,8 +3,31 @@ const spotlight=document.querySelector('.spotlight');
 if(spotlight){
  const slides=[...spotlight.querySelectorAll('.spotlight-slide')],dots=[...spotlight.querySelectorAll('.spotlight-dot')],count=spotlight.querySelector('#spot-count'),notice=spotlight.querySelector('#spot-notice'),play=spotlight.querySelector('#spot-play');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const windowActive=()=>!document.hidden; let i=0,autoplay=!reduce.matches,resumeFocus=false,hovering=false,onscreen=true,touch=null,timer;
+ const windowActive=()=>!document.hidden; let i=0,autoplay=!reduce.matches,manualMotion=false,resumeFocus=false,hovering=false,onscreen=true,touch=null,timer;
+ const movie=slides.map(slide=>slide.querySelector('.spotlight-preview'));
+ const narrow=matchMedia('(max-width: 720px)');
+ for(const video of movie.filter(Boolean)){
+  video.muted=true;
+  video.addEventListener('playing',()=>{if(!reduce.matches||manualMotion)video.dataset.frame='ready';});
+  video.addEventListener('error',()=>{delete video.dataset.frame;});
+ }
+ function syncMedia(){
+  movie.forEach((video,index)=>{
+   if(!video)return;
+   if(index!==i||!autoplay||(reduce.matches&&!manualMotion)||!onscreen||!windowActive()){
+    video.pause();
+    return;
+   }
+   if(!video.hasAttribute('src')){
+    const saver=Boolean(navigator.connection?.saveData);
+    video.src=(narrow.matches||saver)?video.dataset.mobile:video.dataset.uhd;
+   }
+   const attempt=video.play();
+   if(attempt)attempt.catch(()=>{});
+  });
+ }
  function schedule(){
+  syncMedia();
   clearTimeout(timer);
   if(autoplay&&!resumeFocus&&!hovering&&windowActive()&&onscreen)timer=setTimeout(()=>show(i+1,false),8000);
  }
@@ -24,7 +47,7 @@ if(spotlight){
  spotlight.querySelector('#spot-prev').onclick=()=>show(i-1,true);
  spotlight.querySelector('#spot-next').onclick=()=>show(i+1,true);
  dots.forEach((b,j)=>b.onclick=()=>show(j,true));
- play.onclick=()=>{autoplay=!autoplay;if(autoplay){resumeFocus=false;hovering=false;}mode();};
+ play.onclick=()=>{autoplay=!autoplay;manualMotion=autoplay&&reduce.matches;if(autoplay){resumeFocus=false;hovering=false;}mode();};
  spotlight.addEventListener('keydown',ev=>{
   if(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight')return;
   ev.preventDefault(); const focusWasSlide=slides[i].contains(document.activeElement);
@@ -41,7 +64,7 @@ if(spotlight){
   if(Math.abs(x)>46&&Math.abs(x)>1.5*Math.abs(y))show(i+(x<0?1:-1),true);
  },{passive:true});
  document.addEventListener('visibilitychange',schedule);
- reduce.addEventListener('change',()=>{autoplay=!reduce.matches;mode();});
+ reduce.addEventListener('change',()=>{manualMotion=false;autoplay=!reduce.matches;mode();});
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{onscreen=entry.isIntersecting;schedule();}).observe(spotlight);
  mode();
 }

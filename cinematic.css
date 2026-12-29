@@ -45,3 +45,15 @@
 .spotlight-copy .art-link:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:370px){.spotlight-copy .showcase-actions .button{padding:.62rem .74rem;font-size:.88rem}}
 @media(prefers-reduced-motion:reduce){.spotlight-slide img,.spotlight-slide::before{animation:none}}
+/* Actual film previews for scenes with vetted presentation exports. */
+.spotlight-film::before{display:none}
+.spotlight-film .spotlight-poster,.spotlight-film .spotlight-preview{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:-3}
+.spotlight-film .spotlight-poster img,.spotlight-film .spotlight-preview{object-fit:cover;object-position:center 45%;animation:none}
+.spotlight-film.spotlight-slide:first-child .spotlight-poster img{object-position:center 45%}
+.spotlight-film .spotlight-poster img{z-index:auto}
+.spotlight-film .spotlight-preview{opacity:0}
+.spotlight-film .spotlight-preview[data-frame=ready]{opacity:1}
+@media(max-width:680px){
+ .spotlight-film .spotlight-poster img,.spotlight-film .spotlight-preview,.spotlight-film.spotlight-slide:first-child .spotlight-poster img{object-position:50% 45%}
+}
+@media(prefers-reduced-motion:reduce){.spotlight:not([data-showcase-motion=playing]) .spotlight-film .spotlight-preview[data-frame=ready]{opacity:0}}
