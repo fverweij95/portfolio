@@ -1,0 +1,13 @@
+.portfolio-nav div a{display:inline-flex;align-items:center;min-height:44px}
+.portfolio-nav .websites{color:var(--accent);font-weight:650}
+.portfolio-nav div a:hover{text-decoration:underline;text-underline-offset:.32em}
+@media(max-width:720px){
+  .portfolio-nav{display:grid;grid-template-columns:1fr auto;gap:0 6px;padding-block:10px 0}
+  .portfolio-nav div{display:flex;order:3;grid-column:1/-1;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:clamp(.8rem,3.8vw,.94rem);border-top:1px solid var(--line);margin-top:10px}
+  .portfolio-nav .brand{gap:6px;font-size:1.13rem}
+  .portfolio-nav .contact{font-size:.875rem;min-height:44px}
+}
+@media(max-width:350px){
+  .portfolio-nav .brand{font-size:1rem}
+  .portfolio-nav .contact{font-size:.8rem}
+}

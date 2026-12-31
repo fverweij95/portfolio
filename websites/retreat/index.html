@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#183b33">
+<title>Neriva — A day retreat around the mineral pool</title>
+<meta name="description" content="Explore a quiet bathhouse, make a personal sequence of water, rest and movement, and bring home a simple timed pause. Keep your plan on this device.">
+<link rel="canonical" href="https://fverweij95.github.io/portfolio/websites/retreat/">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Neriva — A day retreat around the mineral pool">
+<meta property="og:description" content="Explore a quiet bathhouse, make a personal sequence of water, rest and movement, and bring home a simple timed pause. Keep your plan on this device.">
+<meta property="og:url" content="https://fverweij95.github.io/portfolio/websites/retreat/">
+<meta property="og:site_name" content="Neriva">
+<meta property="og:image" content="https://fverweij95.github.io/portfolio/websites/retreat/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Neriva — The bathhouse">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://fverweij95.github.io/portfolio/websites/retreat/", "name": "Neriva", "inLanguage": "en", "description": "Explore a quiet bathhouse, make a personal sequence of water, rest and movement, and bring home a simple timed pause. Keep your plan on this device.", "image": "https://fverweij95.github.io/portfolio/websites/retreat/share.jpg", "hasPart": [{"@type": "WebPageElement", "name": "The bathhouse", "url": "https://fverweij95.github.io/portfolio/websites/retreat/#house"}, {"@type": "WebPageElement", "name": "Rituals", "url": "https://fverweij95.github.io/portfolio/websites/retreat/#rituals"}, {"@type": "WebPageElement", "name": "Day programme", "url": "https://fverweij95.github.io/portfolio/websites/retreat/#day"}, {"@type": "WebPageElement", "name": "Guided pause", "url": "https://fverweij95.github.io/portfolio/websites/retreat/#pause"}]}</script>
+<link rel="stylesheet" href="design.css">
+<script defer src="local.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main" data-en="Skip to content">Skip to content</a>
+<p id="volatile" hidden>Local storage is limited. Keep your plan by downloading it before you leave.</p><div id="notice" role="status"></div>
+<main id="main">
+<section class="water" id="house">
+<img id="vista" src="tide.webp" srcset="tide-s.webp 840w,tide.webp 1920w" sizes="(max-width:740px) 100vw, 1920px" alt="Golden light through a stone arcade reflected in a deep green pool" fetchpriority="high">
+<header><a href="#top" class="brand"><svg viewBox="0 0 64 64" width="48" height="48" aria-hidden="true"><path d="M5 38A27 27 0 0 1 59 38M12 38A20 20 0 0 1 52 38M19 38A13 13 0 0 1 45 38M26 38A6 6 0 0 1 38 38M5 44H59M12 50H52M22 56H42" stroke="currentColor" fill="none" stroke-width="2.6"/></svg>Neriva</a>
+<nav aria-label="Bathhouse guide"><a href="#rituals">Rituals</a><a href="#pause">A quiet minute</a></nav>
+<a href="#day" class="pill">My programme <span id="count">0</span></a></header>
+<div class="lower"><div><div class="over">A day at the bathhouse</div>
+<h1>Take it <em>slow.</em></h1></div>
+<div class="cue"><p>Move between water, warmth and stillness. Shape a day that feels like yours.</p><a class="pill light" href="#rituals">Explore the rituals <span aria-hidden="true">↓</span></a></div></div>
+<div class="footline"><div class="row"><button id="prev" aria-label="Previous view">←</button><button id="next" aria-label="Next view">→</button><span id="view" role="status">01　 The mineral pool</span></div>
+<a href="#pause">Try a one-minute pause　↗</a></div>
+</section>
+<section class="choose" id="rituals"><div class="first"><span class="over">01　 The collection</span><h2>Find your pace.</h2><p>Choose your own sequence or start with a pair. The day has room for quiet gaps between rituals. Keep a favourite to find it again.</p>
+<div class="row"><button class="pill" id="drift">Water & rest</button><button class="pill" id="ground">Movement & tea</button></div><p class="note">Each pair adds two rituals to your current plan.</p>
+<button class="textlink" id="only" aria-pressed="false">Show saved rituals</button>
+</div><div id="menu"></div></section>
+<section id="day"><img src="stone.webp" loading="lazy" alt="The view across the mineral pool from the brass handrail" width="1250" height="1430">
+<div class="book"><span class="over">02　 Your sequence</span><h2>My programme</h2>
+<p>Choose a time window and leave room between sessions. The house closes at 18:00. All times are illustrative.</p>
+<div class="controls"><label>Arrive<select id="start"><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option></select></label>
+<label>Leave by<select id="end"><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option><option>16:00</option><option>17:00</option><option selected>18:00</option></select></label>
+<label>Gap<select id="space"><option>10 min</option><option>20 min</option><option>30 min</option></select></label></div>
+<div id="schedule"></div><p id="result" role="status"></p><div class="row"><button class="pill" id="export">Download my day ↓</button><a class="textlink" href="#rituals">Edit rituals</a></div></div>
+</section>
+<section id="pause"><div class="timer"><svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="103"/><circle cx="110" cy="110" r="97"/><circle id="arc" cx="110" cy="110" r="97" stroke-dasharray="609.47" stroke-dashoffset="0" transform="rotate(-90 110 110)"/></svg><strong id="remaining" role="timer">01:00</strong></div>
+<div><div class="over">03　 Take home a moment</div><h2>A quiet minute.</h2><p>Set down the screen. Notice a sound close to you, then a sound further away. Let your attention drift back. This silent timer ends without an alarm.</p>
+<div class="row"><button id="begin" class="pill">Start</button><button class="textlink" id="rewind">Reset minute</button></div><p id="completed" role="status"></p></div></section>
+</main><footer><p>Neriva is a fictional day retreat. Your selections stay in this browser. No reservations, payments or medical advice.</p><button id="erase" class="textlink" data-ask="Remove the programme, favourites and completed minutes?">Clear local data</button></footer>
+</body>
+</html>
